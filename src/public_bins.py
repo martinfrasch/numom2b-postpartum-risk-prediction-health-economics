@@ -74,9 +74,15 @@ for st in ['US'] + [SR.FIPS[f] for f in SR.STATES]:
         'prevalence': round(float(np.average(y, weights=w)), 4), 'prevalence_ci95': [round(v, 4) for v in SJ[st]['prevalence_ci95']],
         'auc_lr': round(a['roc_auc'], 3), 'auc_lr_ci95': [round(v, 3) for v in a['roc_auc_ci95']],
         'price_home': round(price['home'][0] or price['home'][1], 2), 'price_home_is_state': price['home'][0] is not None,
-        'price_phone': round(price['phone'][0] or price['phone'][1], 2), 'price_phone_is_state': price['phone'][0] is not None}
+        'price_phone': round(price['phone'][0] or price['phone'][1], 2), 'price_phone_is_state': price['phone'][0] is not None,
+        # categorical verdicts only (model / model_near_all / default / neither) from the manuscript's payer-stratified analysis,
+        # keyed 'home|same|0.2'; no gains or flag rates (51 re-weightings of the same participants could be differenced)
+        'verdict': {k.replace('home_visit_est_99347_50', 'home').replace('phone_physician_99441_3', 'phone'): v['verdict']
+                    for k, v in a['econ'].items()}}
     assert abs(out['states'][st]['prevalence'] - SJ[st]['prevalence']) < 1e-4, st
     assert 'models' not in out['states'][st]
+SUM = json.load(open(os.path.join(EXP, 'state_reweighted_economics.json')))['summary']['models']['LR_tuned_18var']
+out['states_corr_auc'] = {k: round(v, 2) for k, v in SUM['corr_auc_with_state_share'].items()}  # across reported states
 json.dump(out, open(os.path.join(OUT, 'economic_bins_public.json'), 'w'), indent=1)
 print(len([s for s in out['states'].values() if 'prevalence' in s]), 'populations (states + US);', [k for k, v in out['states'].items() if 'suppressed' in v], 'suppressed')
 print({m: [r[1:3] for r in v] for m, v in out['models'].items()})

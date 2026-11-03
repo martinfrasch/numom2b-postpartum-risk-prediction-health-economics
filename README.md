@@ -8,7 +8,7 @@ Interactive explorer of the economic analysis: <https://martinfrasch.github.io/p
 
 ## Data
 
-The study uses the nuMoM2b cohort (first pregnancies, 8 US centres). Participant-level data are held by the NICHD Data and Specimen Hub (DASH, <https://dash.nichd.nih.gov>) and are available to qualified investigators under a data use agreement. **No data, predictions or result files are included here**, only code. The scripts write aggregate result files under `results/`, suppressing any count below 11.
+The study uses the nuMoM2b cohort (first pregnancies, 8 US centers). Participant-level data are held by the NICHD Data and Specimen Hub (DASH, <https://dash.nichd.nih.gov>) and are available to qualified investigators under a data use agreement. **No data, predictions or result files are included here**, only code. The scripts write aggregate result files under `results/`, suppressing any count below 11.
 
 To reproduce, place the DASH files in `data/` (or set `NUMOM_RAW` and `NUMOM_CODEBOOK`):
 
@@ -51,6 +51,6 @@ Several steps (AutoML in particular, and the L1 solver in the post hoc search) a
 
 Each result file records the script that wrote it and the git commit (`git_hash`). These hashes refer to the authors' development repository, from which this repository is a cleaned snapshot.
 
-## Licence
+## License
 
 MIT (see `LICENSE`).

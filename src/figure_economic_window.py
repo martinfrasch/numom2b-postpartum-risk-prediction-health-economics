@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'results', 'revision', 'economic_check.json')))
 S = d['effectiveness_sensitivity']['LR_tuned']
-IMPL = (2300, 4100)  # design assumption: annualised running cost per 1,000 deliveries (Table S3)
+IMPL = (2300, 4100)  # design assumption: annualized running cost per 1,000 deliveries (Table S3)
 fig, axes = plt.subplots(1, 3, figsize=(11, 3.4), sharey=True)
 for ax, (eff, r) in zip(axes, sorted(S.items(), key=lambda kv: float(kv[0]))):
     c = [x['cost'] for x in r['rows']]; g = [x['gain_per_1000'] for x in r['rows']]

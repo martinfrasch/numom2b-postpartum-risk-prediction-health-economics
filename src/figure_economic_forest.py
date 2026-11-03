@@ -5,11 +5,11 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'results', 'revision', 'economic_check.json')))['models']
-ORDER = [('LR_orig', 'LR, as submitted'), ('LR_orig_noSMOTE', 'LR, as submitted, no SMOTE'), ('LR_tuned', 'LR, tuned'),
-         ('RF_orig', 'RF, as submitted'), ('RF_tuned', 'RF, tuned'), ('GB_orig', 'GB, as submitted'), ('GB_tuned', 'GB, tuned'),
-         ('Stacking_orig', 'Stacking (submitted bases)'), ('Stacking_tuned', 'Stacking (tuned bases)'),
-         ('SoftVote_orig', 'Soft voting (submitted bases)'), ('SoftVote_tuned', 'Soft voting (tuned bases)'),
-         ('FLAML_default', 'FLAML, as submitted'), ('FLAML_tuned', 'FLAML, imbalance-aware'), ('AutoGluon', 'AutoGluon')]
+ORDER = [('LR_orig', 'LR, original'), ('LR_orig_noSMOTE', 'LR, original, no SMOTE'), ('LR_tuned', 'LR, tuned'),
+         ('RF_orig', 'RF, original'), ('RF_tuned', 'RF, tuned'), ('GB_orig', 'GB, original'), ('GB_tuned', 'GB, tuned'),
+         ('Stacking_orig', 'Stacking (original bases)'), ('Stacking_tuned', 'Stacking (tuned bases)'),
+         ('SoftVote_orig', 'Soft voting (original bases)'), ('SoftVote_tuned', 'Soft voting (tuned bases)'),
+         ('FLAML_default', 'FLAML, original'), ('FLAML_tuned', 'FLAML, imbalance-aware'), ('AutoGluon', 'AutoGluon')]
 GROUP_BREAKS = {3, 7, 11}  # visual gaps between LR / trees / ensembles / AutoML
 IMPL = (2300, 4100)        # design assumption (Table S3): running cost per 1,000 deliveries
 COSTS = [25, 50, 100]

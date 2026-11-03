@@ -9,7 +9,7 @@ Design (fixed before any model was fitted):
   and asserted against results/revision/predictions_test.csv, so the test set is identical.
   Candidate variables are chosen by WHEN they are recorded (codebook form/section), never by outcome:
     tier1_antenatal     forms recorded before the delivery admission
-    tier2_to_discharge  tier1 + delivery hospitalisation up to discharge
+    tier2_to_discharge  tier1 + delivery hospitalization up to discharge
     tier3_sensitivity   tier2 + forms whose window may extend past discharge (hypertension,
                         infections, CMAE complications) -- leakage-prone, sensitivity only
   Every data-driven step (missingness/variance screen, leakage guard, imputation, scaling, RFE,
@@ -136,7 +136,7 @@ class Screen(BaseEstimator, TransformerMixin):
 
 
 def univariate_auc(X, y):
-    """Column-wise AUC of (median-imputed) values and of missingness indicators; vectorised Mann-Whitney."""
+    """Column-wise AUC of (median-imputed) values and of missingness indicators; vectorized Mann-Whitney."""
     X = np.asarray(X, dtype='float64')
     miss = np.isnan(X)
     Xf = np.where(miss, np.nanmedian(X, axis=0), X)

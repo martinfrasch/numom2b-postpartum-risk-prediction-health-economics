@@ -1,6 +1,6 @@
-"""Table 1: cohort characteristics by 14-day readmission (full analysed cohort, n with CMAJ01 recorded).
+"""Table 1: cohort characteristics by 14-day readmission (full analyzed cohort, n with CMAJ01 recorded).
 Labels from the nuMoM2b codebook. Writes results/revision/cohort_table.json and
-results/manuscript/tables/table1_cohort.tex. Descriptive only; not used for modelling.
+results/manuscript/tables/table1_cohort.tex. Descriptive only; not used for modeling.
 Small-cell suppression: counts 1-10 are shown as <11 (with their rate), plus a complementary cell where needed,
 so no suppressed value can be recovered from the column total. Only suppressed values are written to disk."""
 MIN_CELL = 11
@@ -16,14 +16,14 @@ d.loc[d.SmokeCat3 == 3, 'SmokeCat3'] = 2  # merge >40/day into >=20/day (small c
 y = d.CMAJ01 == 1
 YN = {1: 'Yes', 2: 'No'}
 CAT = [  # (variable, heading, labels, show only these levels)
-    ('AgeCat_V1', 'Age at enrolment, years', {1: '13--17', 2: '18--34', 3: '35--39', 4: '$\\geq$40'}, None),
+    ('AgeCat_V1', 'Age at enrollment, years', {1: '13--17', 2: '18--34', 3: '35--39', 4: '$\\geq$40'}, None),
     ('CRace', 'Race and ethnicity', {1: 'Non-Hispanic White', 2: 'Non-Hispanic Black', 3: 'Hispanic', 4: 'Asian', 5: 'Other'}, None),
     ('Education', 'Education', {1: 'Less than high school', 2: 'High school or GED', 3: 'Some college', 4: 'Associate or technical degree',
                                  5: 'Completed college', 6: 'Beyond college'}, None),
     ('poverty', 'Household income', {1: '$>$200\\% of federal poverty level', 2: '100--200\\%', 3: '$<$100\\%'}, None),
     ('Ins_Govt', 'Government insurance', YN, [1]), ('Ins_Comm', 'Commercial insurance', YN, [1]),
     ('Ins_Pers', 'Paid by personal income', YN, [1]),
-    ('BMI_Cat', 'BMI at enrolment, kg/m$^2$', {1: '$<$18.5', 2: '18.5--24.9', 3: '25--29.9', 4: '30--34.9', 5: '$\\geq$35'}, None),
+    ('BMI_Cat', 'BMI at enrollment, kg/m$^2$', {1: '$<$18.5', 2: '18.5--24.9', 3: '25--29.9', 4: '30--34.9', 5: '$\\geq$35'}, None),
     ('GravCat', 'Gravidity', {1: '1', 2: '2', 3: '$\\geq$3'}, None),
     ('SmokeCat3', 'Smoking in the 3 months before pregnancy', {0: 'None', 1: '$<$20 cigarettes/day', 2: '$\\geq$20 cigarettes/day'}, None),
     ('CMAC15', 'Cesarean delivery', YN, [1]), ('A09A03a', 'Preterm birth ($<$37 weeks)', YN, [1]),

@@ -8,17 +8,17 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from src.revision_pipeline import OUT as R, SEARCH, recalibrate  # R honours REVISION_OUT
+from src.revision_pipeline import OUT as R, SEARCH, recalibrate  # R honors REVISION_OUT
 
 FIG = os.environ.get('FIG_OUT') or os.path.join(ROOT, 'results', 'manuscript', 'figures')
 TAB = os.environ.get('FIG_OUT') or os.path.join(ROOT, 'results', 'manuscript', 'tables')
 ev, mo, dl = (json.load(open(os.path.join(R, f))) for f in ('evaluate.json', 'models.json', 'datalimit.json'))
 BLUE, ORANGE, AQUA, INK2, MUTED, GRID = '#2a78d6', '#eb6834', '#1baf7a', '#52514e', '#898781', '#e1e0d9'
-NAMES = [('LR_orig', 'LR, as submitted'), ('LR_orig_noSMOTE', 'LR, as submitted, no SMOTE'), ('LR_tuned', 'LR, tuned'),
-         ('RF_orig', 'RF, as submitted'), ('RF_tuned', 'RF, tuned'), ('GB_orig', 'GB, as submitted'), ('GB_tuned', 'GB, tuned'),
-         ('Stacking_orig', 'Stacking (submitted bases)'), ('Stacking_tuned', 'Stacking (tuned bases)'),
-         ('SoftVote_orig', 'Soft voting (submitted bases)'), ('SoftVote_tuned', 'Soft voting (tuned bases)'),
-         ('FLAML_default', 'FLAML, as submitted'), ('FLAML_tuned', 'FLAML, imbalance-aware'), ('AutoGluon', 'AutoGluon')]
+NAMES = [('LR_orig', 'LR, original'), ('LR_orig_noSMOTE', 'LR, original, no SMOTE'), ('LR_tuned', 'LR, tuned'),
+         ('RF_orig', 'RF, original'), ('RF_tuned', 'RF, tuned'), ('GB_orig', 'GB, original'), ('GB_tuned', 'GB, tuned'),
+         ('Stacking_orig', 'Stacking (original bases)'), ('Stacking_tuned', 'Stacking (tuned bases)'),
+         ('SoftVote_orig', 'Soft voting (original bases)'), ('SoftVote_tuned', 'Soft voting (tuned bases)'),
+         ('FLAML_default', 'FLAML, original'), ('FLAML_tuned', 'FLAML, imbalance-aware'), ('AutoGluon', 'AutoGluon')]
 BREAKS = {3, 7, 11}
 ys, y = [], 0
 for i in range(len(NAMES)):
@@ -77,7 +77,7 @@ def cal_points(p, n=5):
     return [p[idx == i].mean() * 100 for i in range(n)], [yt[idx == i].mean() * 100 for i in range(n)]
 
 
-for k, col, lab in (('LR_orig', ORANGE, 'LR as submitted (SMOTE, class weights)'), ('LR_tuned', BLUE, 'LR tuned')):
+for k, col, lab in (('LR_orig', ORANGE, 'LR original (SMOTE, class weights)'), ('LR_tuned', BLUE, 'LR tuned')):
     x, o = cal_points(te[k].values); a1.plot(x, o, 'o-', color=col, lw=1.5, ms=5, label=lab + ', raw')
     pc = recalibrate(yo, tr[k].values, te[k].values)['platt']; x, o = cal_points(pc)
     a1.plot(x, o, 'o--', color=col, lw=1.5, ms=5, mfc='white', label=lab + ', Platt-recalibrated')
@@ -106,7 +106,7 @@ for key, col, lab in (('learning_curve_LR', INK2, 'Pre-specified: LR with RFE (1
 b1.legend(fontsize=7.5, frameon=False, loc='lower right')
 b1.axhline(0.5, color=MUTED, lw=1, ls='--'); b1.set_xlabel('Training participants'); b1.set_ylabel('Cross-validated ROC-AUC (mean ± SD)')
 b1.set_title('a  Learning curves (sociodemographic, training-set CV)', loc='left', fontsize=9.5); b1.grid(color=GRID)
-SETS = [('sociodemographic', 'Socio-\ndemographic'), ('enrollment_extended', '+ enrolment\ninterview'),
+SETS = [('sociodemographic', 'Socio-\ndemographic'), ('enrollment_extended', '+ enrollment\ninterview'),
         ('discharge_available', '+ delivery and\ndischarge'), ('sensitivity_discharge_plus_untimed_hypertension', '+ untimed\nhypertension\n(sensitivity)')]
 for j, (mk, col, off) in enumerate((('LR', BLUE, -0.12), ('GB', AQUA, 0.12))):
     for i, (k, lab) in enumerate(SETS):
@@ -136,7 +136,7 @@ for name, (_, grid, n_iter) in SEARCH.items():
         sel = best.get(p); sel = f'{sel:.4g}' if isinstance(sel, float) else ('none' if sel == 'passthrough' else str(sel))
         lines.append(f"{name if i == 0 else ''} & \\texttt{{{p.replace('clf__', '').replace('_', chr(92) + '_')}}} & "
                      f"{fmt(space).replace('_', chr(92) + '_')} & {sel.replace('_', chr(92) + '_')} \\\\")
-    lines.append(f"& \\multicolumn{{3}}{{l}}{{\\footnotesize Randomised search, {n_iter} draws, stratified 5-fold CV on the training set, ROC-AUC; "
+    lines.append(f"& \\multicolumn{{3}}{{l}}{{\\footnotesize Randomized search, {n_iter} draws, stratified 5-fold CV on the training set, ROC-AUC; "
                  f"CV AUC of selected {mo['models'][name + '_tuned']['cv_auc']:.3f}}} \\\\ \\midrule")
 lines[-1] = lines[-1].replace(' \\midrule', '')
 lines += ['\\bottomrule', '\\end{tabular}']
@@ -145,20 +145,20 @@ open(os.path.join(TAB, 'tableS5_hyperparameters.tex'), 'w').write('\n'.join(line
 # ---- Supplementary Table S6: feature-set definitions (from the pipeline's own lists)
 from src.revision_pipeline import CANDIDATES, ENROLLMENT_EXTRA, DISCHARGE_EXTRA, HYPERTENSION_UNTIMED
 LAB = {'CRace': 'race/ethnicity (5 groups)', 'Race': 'race/ethnicity (8 groups)', 'eRace': 'race (NIH categories)', 'eHispanic': 'Hispanic ethnicity',
-       'BMI': 'BMI at enrolment', 'BMI_Cat': 'BMI category', 'Education': 'education', 'GravCat': 'gravidity category',
+       'BMI': 'BMI at enrollment', 'BMI_Cat': 'BMI category', 'Education': 'education', 'GravCat': 'gravidity category',
        'SmokeCat1': 'ever used tobacco', 'SmokeCat2': 'smoked in 3 months before pregnancy', 'SmokeCat3': 'cigarettes per day (none if not smoking)',
        'Ins_Govt': 'government insurance', 'Ins_Mil': 'military insurance', 'Ins_Comm': 'commercial insurance', 'Ins_Pers': 'paid by personal income',
        'Ins_Othr': 'other payer', 'PctFedPoverty': 'income, \\% of federal poverty level', 'poverty': 'poverty category',
        'Age_at_V1': 'age', 'AgeCat_V1': 'age category', 'V1AF04': 'marital status', 'V1AD15': 'asthma', 'V1AE01': 'number of pregnancies',
        'V1AG04': 'ever used tobacco (interview)', 'V1AG05': 'smoked in 3 months before pregnancy (interview)',
-       'V1AD02a': 'counselled: folic acid', 'V1AD02b': 'counselled: healthy weight', 'V1AD02c': 'counselled: vaccines',
-       'V1AD02d': 'counselled: dental visit', 'V1AD02e': 'counselled: genetic counselling',
+       'V1AD02a': 'counseled: folic acid', 'V1AD02b': 'counseled: healthy weight', 'V1AD02c': 'counseled: vaccines',
+       'V1AD02d': 'counseled: dental visit', 'V1AD02e': 'counseled: genetic counseling',
        'CMAC15': 'cesarean delivery', 'CMAC12': 'operative vaginal delivery attempted', 'CMAE03': 'diabetes ever diagnosed',
        'CMAE04a1a': 'treated for depression before pregnancy', 'CMAE04a1b': 'treated for depression during pregnancy',
        'CMAE04a2a': 'treated for anxiety before pregnancy', 'CMAE04a2b': 'treated for anxiety during pregnancy',
        'A09A03a': 'preterm birth ($<$37 weeks)', 'SGA_alex': 'small for gestational age',
        'CMAE01': 'hypertension, proteinuria or related condition', 'A09A03b': 'suspected maternal hypertensive disorder'}
-rows = [('Sociodemographic (primary)', CANDIDATES), ('Added: enrolment interview', ENROLLMENT_EXTRA),
+rows = [('Sociodemographic (primary)', CANDIDATES), ('Added: enrollment interview', ENROLLMENT_EXTRA),
         ('Added: delivery and discharge', DISCHARGE_EXTRA), ('Added in sensitivity analysis only (timing not recorded)', HYPERTENSION_UNTIMED)]
 t = ['% generated by src/generate_revision_figures.py from src/revision_pipeline.py', '\\begin{tabular}{L{4.2cm}L{11cm}}', '\\toprule',
      '\\textbf{Set} & \\textbf{Variables (nuMoM2b name: description)} \\\\', '\\midrule']

@@ -4,9 +4,9 @@ paraphrase the nuMoM2b codebook labels stored in that file."""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = json.load(open(os.path.join(ROOT, 'results', 'expanded', 'expanded.json')))['tiers']['tier2_to_discharge']['L1_LR']
-SHORT = {'V3EA02b': 'Visit 3 (22--29 wk): bothered by tiredness or low energy', 'CMAA01m': 'Admitted to labour and delivery for a maternal medical or obstetric condition',
+SHORT = {'V3EA02b': 'Visit 3 (22--29 wk): bothered by tiredness or low energy', 'CMAA01m': 'Admitted to labor and delivery for a maternal medical or obstetric condition',
          'V1AD12c': 'Previous cervical surgery: cryotherapy', 'CMAC15': 'Cesarean delivery',
-         'V1AD02a': 'Preconception counselling: folic acid', 'U2CD05': 'Right uterine artery Doppler, systolic/diastolic ratio',
+         'V1AD02a': 'Preconception counseling: folic acid', 'U2CD05': 'Right uterine artery Doppler, systolic/diastolic ratio',
          'V1AD12b': 'Previous cervical surgery: LEEP', 'V1AD12a': 'Previous cervical surgery: cone biopsy',
          'V1AG02c': 'Episodes of four or more drinks, three months before pregnancy', 'V1BA04b': 'Waist circumference (visit 1)',
          'CMAG06i': 'Other prescribed medication during the delivery stay', 'CMAG02i1': 'Other prophylactic antibiotic during the delivery stay'}

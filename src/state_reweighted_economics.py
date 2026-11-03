@@ -8,9 +8,9 @@ Raking margins, all recorded on both the nuMoM2b form and the US birth certifica
   pre-pregnancy vs visit-1 BMI category (5 groups), age group (4 groups).
 Smoking is not raked: the certificate records cigarettes only and under-reports, nuMoM2b records any tobacco.
 A row missing a margin is not adjusted on that margin; target categories absent from a (bootstrap) sample are dropped
-and the rest renormalised. Raking is refitted inside every bootstrap resample.
+and the rest renormalized. Raking is refitted inside every bootstrap resample.
 
-Assumes covariate shift: readmission risk given these covariates is the same in every state as in nuMoM2b's 8 centres.
+Assumes covariate shift: readmission risk given these covariates is the same in every state as in nuMoM2b's 8 centers.
 Risks are Platt-recalibrated on all training OOF (as src/expanded_economics.py) and not re-fitted per state.
 
 Economics per woman i: contact if p_i >= c_i / B_i, B_i = effectiveness x readmission cost; gain vs the best default
@@ -18,7 +18,7 @@ Economics per woman i: contact if p_i >= c_i / B_i, B_i = effectiveness x readmi
 Medicaid paid amount per line (national when the state has < 1,000 lines), B base $8,100 (Supplementary Table S2). Other women, scenarios:
   same       : c and B as Medicaid
   billed     : commercial fee-for-service, c x 1.88 / 0.66, B x 2.55
-  programme  : contact cost not price-scaled (salaried programme), c as Medicaid, B x 2.55
+  programme  : contact cost not price-scaled (salaried program), c as Medicaid, B x 2.55
 Writes results/expanded/state_reweighted_economics.json.
 """
 import json, os, sys, subprocess
