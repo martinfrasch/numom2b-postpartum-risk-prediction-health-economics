@@ -2,7 +2,7 @@
 
 Analysis code and aggregate results for:
 
-> Crabtree L, Wakefield C, Gheorghe CP, Frasch MG. *Limits of Sociodemographic Data for Predicting Postpartum Readmission: Conventional, Ensemble and Automated Machine Learning Compared at Equal Workload, With a Decision-Economic Analysis.* Preprint: [medRxiv 10.1101/2025.12.16.25342440](https://doi.org/10.1101/2025.12.16.25342440).
+> Crabtree L, Wakefield C, Gheorghe CP, Frasch MG. *Limits of Sociodemographic Data for Predicting Postpartum Readmission: Conventional, Ensemble and Automated Machine Learning Compared at Equal Workload, With a Decision-Economic Analysis.* Preprint: [medRxiv 10.64898/2025.12.16.25342440](https://doi.org/10.64898/2025.12.16.25342440).
 
 Interactive explorer of the economic analysis: <https://martinfrasch.github.io/postpartum-readmission-economics/> ([doi:10.5281/zenodo.23749950](https://doi.org/10.5281/zenodo.23749950)).
 
