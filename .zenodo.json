@@ -8,7 +8,7 @@
   "license": "MIT",
   "keywords": ["postpartum readmission", "clinical prediction", "machine learning", "AutoML", "health economics", "nuMoM2b"],
   "related_identifiers": [
-    {"identifier": "10.1101/2025.12.16.25342440", "relation": "isSupplementTo", "scheme": "doi"},
+    {"identifier": "10.64898/2025.12.16.25342440", "relation": "isSupplementTo", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.23749950", "relation": "isRelatedTo", "scheme": "doi"}
   ]
 }
